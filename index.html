@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Birthday 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{height:100vh;overflow:hidden;background:linear-gradient(135deg,#ff9a9e,#fad0c4);transition:0.5s;}
+body.dark{background:#0f0f1a;}
+.login-screen{position:fixed;width:100%;height:100%;background:#141e30;display:flex;justify-content:center;align-items:center;z-index:1000;}
+.login-box{background:rgba(255,255,255,0.1);padding:30px;border-radius:20px;color:white;text-align:center;}
+.pin-display{font-size:30px;letter-spacing:10px;margin:15px 0;}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.keypad button{padding:15px;font-size:18px;border:none;border-radius:10px;background:#fff;cursor:pointer;}
+.container{height:100%;display:flex;justify-content:center;align-items:center;}
+.card{width:90%;max-width:900px;background:rgba(255,255,255,0.2);padding:30px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;}
+.left h1{font-family:'Dancing Script',cursive;font-size:50px;color:white;}
+button{margin-top:10px;padding:10px;border:none;border-radius:20px;cursor:pointer;}
+.popup{position:fixed;width:100%;height:100%;background:rgba(0,0,0,0.7);display:flex;justify-content:center;align-items:center;opacity:0;pointer-events:none;}
+.popup.active{opacity:1;pointer-events:auto;}
+.popup-box{background:white;padding:20px;border-radius:15px;text-align:center;}
+.heart{position:absolute;color:red;animation:float 5s linear infinite;}
+@keyframes float{from{transform:translateY(100vh);}to{transform:translateY(-10vh);}}
+</style>
+</head>
+
+<body>
+
+<div class="login-screen" id="loginScreen">
+<div class="login-box">
+<h2>Enter PIN 🔐</h2>
+<div class="pin-display" id="pinDisplay">••••</div>
+<div class="keypad">
+<button onclick="press(1)">1</button>
+<button onclick="press(2)">2</button>
+<button onclick="press(3)">3</button>
+<button onclick="press(4)">4</button>
+<button onclick="press(5)">5</button>
+<button onclick="press(6)">6</button>
+<button onclick="press(7)">7</button>
+<button onclick="press(8)">8</button>
+<button onclick="press(9)">9</button>
+<button onclick="clearPin()">⌫</button>
+<button onclick="press(0)">0</button>
+<button onclick="checkPin()">✔</button>
+</div>
+<p id="error"></p>
+</div>
+</div>
+
+<div class="container">
+<div class="card">
+<div class="left">
+<h1>Happy Birthday 🎂</h1>
+<button onclick="openLetter()">Open 💌</button>
+</div>
+</div>
+</div>
+
+<div class="popup" id="popup">
+<div class="popup-box">
+<h2>To You 💖</h2>
+<p id="msg"></p>
+<button onclick="closeLetter()">Close</button>
+</div>
+</div>
+
+<script>
+let pin="", correctPin="2705";
+function press(n){if(pin.length<4){pin+=n;update();}}
+function update(){document.getElementById("pinDisplay").innerText=pin.replace(/./g,"•");}
+function clearPin(){pin=pin.slice(0,-1);update();}
+function checkPin(){
+if(pin===correctPin){
+document.getElementById("loginScreen").style.display="none";
+document.body.style.overflow="auto";
+}else{
+document.getElementById("error").innerText="Wrong PIN";
+pin="";update();
+}}
+
+let text="Happy Birthday 🥳 Stay happy always 💕",i=0;
+function openLetter(){document.getElementById("popup").classList.add("active");type();}
+function closeLetter(){document.getElementById("popup").classList.remove("active");document.getElementById("msg").innerHTML="";i=0;}
+function type(){if(i<text.length){document.getElementById("msg").innerHTML+=text[i];i++;setTimeout(type,40);}}
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";h.innerHTML="❤";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},300);
+</script>
+
+</body>
+</html>
